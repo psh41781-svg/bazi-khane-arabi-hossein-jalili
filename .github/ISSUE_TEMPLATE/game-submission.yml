@@ -35,3 +35,7 @@ body:
       placeholder: https://example.com/game
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: |
+        **راهنمای معلم:** پس از بررسی و تأیید بازی، در گفت‌وگوی همین درخواست فقط دستور `/approve` را به‌عنوان نظر ثبت کنید. انتشار بازی در سایت به‌صورت خودکار انجام می‌شود. این دستور فقط از طرف مالک مخزن پذیرفته می‌شود.
