@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل معلم | بازی‌خانه عربی</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;font-family:Vazirmatn,Tahoma,sans-serif;color:#f7f7ff;background:radial-gradient(ellipse at 12% 8%,#38246c88,transparent 34%),radial-gradient(ellipse at 90% 75%,#07534466,transparent 32%),linear-gradient(145deg,#070b20,#101431 58%,#090f27)}
+main{max-width:850px;margin:auto}.panel{padding:clamp(20px,4vw,36px);border:1px solid #8271ce77;border-radius:24px;background:linear-gradient(125deg,#171d49f5,#103d43f5);box-shadow:0 24px 70px #02061799}
+h1{text-align:center;margin:0;font-size:clamp(27px,6vw,40px);font-weight:900;background:linear-gradient(90deg,#d9caff,#8cf0cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:#c3c9e2;line-height:2;margin:8px 0 25px}.field{display:grid;gap:7px;margin:12px 0;color:#e7e8fb;font-weight:700;font-size:14px}
+input,select{width:100%;min-height:46px;padding:10px 12px;border:1px solid #69739e;border-radius:10px;background:#0d1532;color:white;font:500 15px Vazirmatn}
+button{border:0;border-radius:11px;padding:12px 18px;background:linear-gradient(100deg,#32d6a0,#9af3d5);color:#071b25;font:900 14px Vazirmatn;cursor:pointer}
+button.secondary{background:#242650;color:#eee;border:1px solid #7770b6}button.danger{background:#542c47;color:#ffd9e2;border:1px solid #b75b83}
+button:disabled{opacity:.5;cursor:wait}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.hidden{display:none!important}.msg{padding:12px;border-radius:10px;margin:12px 0;background:#11152f;color:#c5c9e2;line-height:1.9}.error{color:#ffb5bd}.success{color:#9af3d5}
+.section{margin-top:24px;padding-top:20px;border-top:1px solid #ffffff22}.section h2{font-size:20px;margin:0 0 14px;color:#b9f4df}
+.game{padding:14px;margin:10px 0;border:1px solid #68729a;border-radius:14px;background:#101832}.game strong{display:block;font-size:17px}.game small{display:block;color:#b6bfdc;margin:5px 0 10px}.game .row{justify-content:flex-start}.game button{flex:0 0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+@media(max-width:560px){.row{display:grid}.game .row{display:flex}.game button{flex:1}}
+</style></head>
+<body><main><section class="panel">
+<h1>پنل اختصاصی معلم</h1><p class="sub">بازی‌خانه عربی · مدیریت بازی‌های منتشرشده</p>
+<div id="loginBox">
+<label class="field">رمز عبور پنل<input id="password" type="password" autocomplete="current-password" placeholder="رمز اختصاصی معلم"></label>
+<button id="loginBtn">ورود به پنل</button><p id="loginMsg" class="msg hidden"></p>
+</div>
+<div id="app" class="hidden">
+<div class="top"><strong>مدیریت بازی‌خانه</strong><button class="secondary" id="logoutBtn">خروج امن</button></div>
+<p id="status" class="msg">در حال دریافت اطلاعات…</p>
+<div class="section">
+<h2 id="formTitle">ثبت بازی جدید</h2>
+<input id="gameId" type="hidden">
+<label class="field">نام بازی<input id="gameName" maxlength="120" placeholder="نام بازی"></label>
+<label class="field">نام سازنده و کلاس<input id="creator" maxlength="160" placeholder="نام دانش‌آموز و کلاس"></label>
+<label class="field">پایه تحصیلی<select id="grade"><option value="7">هفتم</option><option value="8">هشتم</option><option value="9">نهم</option></select></label>
+<label class="field">لینک اجرای بازی<input id="gameUrl" type="url" dir="ltr" placeholder="https://example.com/game"></label>
+<div class="row"><button id="saveGame">ذخیره و انتشار بازی</button><button class="secondary" id="cancelEdit">پاک‌کردن فرم</button></div>
+</div>
+<div class="section"><h2>بازی‌های منتشرشده</h2><div id="games"></div></div>
+<div class="section">
+<h2>تنظیم مقصد دریافت بازی‌ها در ایتا</h2>
+<label class="field">لینک مقصد ایتا<input id="destination" type="url" dir="ltr" placeholder="https://eitaa.com/YourID"></label>
+<button id="saveDestination">ذخیره مقصد ایتا</button>
+</div>
+</div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+async function api(path,options={}){const r=await fetch(path,{credentials:"same-origin",...options,headers:{"content-type":"application/json",...(options.headers||{})}});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||"ارتباط با سرور ناموفق بود.");return d}
+function message(text,kind=""){ $("status").textContent=text;$("status").className="msg "+kind}
+function clearForm(){$("gameId").value="";$("gameName").value="";$("creator").value="";$("grade").value="7";$("gameUrl").value="";$("formTitle").textContent="ثبت بازی جدید"}
+async function refresh(){const [data,settings]=await Promise.all([api("/api/games"),api("/api/settings")]);$("destination").value=settings.destinationUrl||"";const box=$("games");box.replaceChildren();(data.games||[]).forEach(g=>{const el=document.createElement("article");el.className="game";const t=document.createElement("strong");t.textContent=g.name;const s=document.createElement("small");s.textContent="سازنده: "+(g.creator||"—")+" · پایه: "+({"7":"هفتم","8":"هشتم","9":"نهم"}[String(g.grade)]||g.grade);const row=document.createElement("div");row.className="row";const edit=document.createElement("button");edit.className="secondary";edit.textContent="ویرایش";edit.onclick=()=>{$("gameId").value=g.id||"";$("gameName").value=g.name||"";$("creator").value=g.creator||"";$("grade").value=String(g.grade||"7");$("gameUrl").value=g.url||"";$("formTitle").textContent="ویرایش بازی";window.scrollTo({top:0,behavior:"smooth"})};const del=document.createElement("button");del.className="danger";del.textContent="حذف";del.onclick=async()=>{if(!confirm("این بازی از فهرست عمومی حذف شود؟"))return;try{await api("/api/games?id="+encodeURIComponent(g.id),{method:"DELETE"});message("بازی حذف شد. انتشار صفحه عمومی ممکن است کمی زمان ببرد.","success");await refresh()}catch(e){message(e.message,"error")}};row.append(edit,del);el.append(t,s,row);box.append(el)});if(!box.children.length)box.textContent="هنوز بازی‌ای ثبت نشده است.";message("اطلاعات دریافت شد. تغییرات پس از انتشار خودکار صفحه عمومی دیده می‌شود.","success")}
+$("loginBtn").onclick=async()=>{const btn=$("loginBtn");btn.disabled=true;try{await api("/api/login",{method:"POST",body:JSON.stringify({password:$("password").value})});$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");await refresh()}catch(e){$("loginMsg").textContent=e.message;$("loginMsg").classList.remove("hidden");$("loginMsg").classList.add("error")}finally{btn.disabled=false}};
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});
+$("logoutBtn").onclick=async()=>{await api("/api/logout",{method:"POST"});location.reload()};
+$("saveGame").onclick=async()=>{const btn=$("saveGame");btn.disabled=true;try{await api("/api/games",{method:"POST",body:JSON.stringify({id:$("gameId").value||null,name:$("gameName").value,creator:$("creator").value,grade:$("grade").value,url:$("gameUrl").value})});clearForm();message("بازی ذخیره شد؛ صفحه عمومی پس از انتشار خودکار به‌روز می‌شود.","success");await refresh()}catch(e){message(e.message,"error")}finally{btn.disabled=false}};
+$("cancelEdit").onclick=clearForm;
+$("saveDestination").onclick=async()=>{try{await api("/api/settings",{method:"POST",body:JSON.stringify({destinationUrl:$("destination").value})});message("مقصد ایتا ذخیره شد.","success")}catch(e){message(e.message,"error")}};
+</script></body></html>
