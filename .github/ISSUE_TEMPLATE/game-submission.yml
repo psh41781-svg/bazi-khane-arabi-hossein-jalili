@@ -1,0 +1,37 @@
+name: ثبت بازی آموزشی
+description: فرم ساده برای ثبت بازی تأییدشده در بازی‌خانه عربی
+title: "[بازی جدید] "
+body:
+  - type: input
+    id: game_name
+    attributes:
+      label: نام بازی
+      description: نامی که دانش‌آموزان در بازی‌خانه می‌بینند.
+      placeholder: مثلاً مسابقه واژگان
+    validations:
+      required: true
+  - type: input
+    id: creator
+    attributes:
+      label: نام دانش‌آموز سازنده
+      placeholder: نام و نام خانوادگی
+    validations:
+      required: true
+  - type: dropdown
+    id: grade
+    attributes:
+      label: پایه تحصیلی
+      options:
+        - هفتم
+        - هشتم
+        - نهم
+    validations:
+      required: true
+  - type: input
+    id: game_url
+    attributes:
+      label: لینک اجرای بازی
+      description: لینک کامل بازی که با https:// یا http:// شروع شود.
+      placeholder: https://example.com/game
+    validations:
+      required: true
