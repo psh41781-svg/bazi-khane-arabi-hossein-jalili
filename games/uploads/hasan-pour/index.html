@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10152f" />
+    <title>نبرد واژه‌ها | مسابقه عربی نهم</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="نبرد واژه‌ها">
+          <span class="brand-icon">ع</span>
+          <span>نبرد واژه‌ها</span>
+        </a>
+        <span class="grade-badge">عربی پایه نهم</span>
+      </header>
+
+      <section class="intro" id="intro">
+        <div class="intro-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> آماده‌ای قهرمان؟</span>
+          <h1>عربی رو <span>فتح کن!</span></h1>
+          <p>۱۰ سؤال هیجان‌انگیز، ۱۵ ثانیه برای هر جواب و کلی امتیاز! دانسته‌هات رو به چالش بکش.</p>
+          <div class="how-to-play">
+            <div><span class="how-icon">⏱</span><span>زمان هر سؤال<strong>۱۵ ثانیه</strong></span></div>
+            <div><span class="how-icon">⚡</span><span>جواب سریع<strong>امتیاز بیشتر</strong></span></div>
+            <div><span class="how-icon">🔥</span><span>جواب‌های پیاپی<strong>رکورد بساز</strong></span></div>
+          </div>
+          <button class="primary-button" id="startButton">شروع مسابقه <span>←</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="book">عَرَبِيٌّ</div>
+          <span class="float-star star-one">✦</span><span class="float-star star-two">✦</span>
+          <span class="float-star star-three">✧</span><span class="float-word">يَلّا!</span>
+        </div>
+      </section>
+
+      <section class="quiz hidden" id="quiz" aria-live="polite">
+        <div class="quiz-topline">
+          <span class="question-count">سؤال <strong id="questionNumber">۱</strong> از ۱۰</span>
+          <span class="streak" id="streak">🔥 <strong>۰</strong> پیاپی</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="stats-row">
+          <div class="stat-card"><span>امتیاز</span><strong id="score">۰</strong></div>
+          <div class="timer-card" id="timerCard"><span>زمان باقی‌مانده</span><strong><span id="timer">۱۵</span><small>ثانیه</small></strong></div>
+          <div class="stat-card"><span>بیشترین پیاپی</span><strong id="bestStreak">۰</strong></div>
+        </div>
+        <article class="question-card">
+          <span class="question-tag" id="questionTag">ترجمه</span>
+          <h2 class="question-text" id="questionText"></h2>
+          <p class="question-hint" id="questionHint"></p>
+          <div class="answers" id="answers"></div>
+          <div class="feedback" id="feedback" role="status"></div>
+          <button class="next-button hidden" id="nextButton">سؤال بعدی <span>←</span></button>
+        </article>
+      </section>
+
+      <section class="result hidden" id="result" aria-live="polite">
+        <div class="result-medal" id="resultMedal">🏆</div>
+        <span class="eyebrow">مسابقه تمام شد!</span>
+        <h1 id="resultTitle">درخشان بودی!</h1>
+        <p class="result-message" id="resultMessage"></p>
+        <div class="result-stats">
+          <div><strong id="finalScore">۰</strong><span>امتیاز</span></div>
+          <div><strong id="correctCount">۰</strong><span>پاسخ درست</span></div>
+          <div><strong id="finalBestStreak">۰</strong><span>بیشترین پیاپی</span></div>
+        </div>
+        <button class="primary-button" id="restartButton">دوباره بازی کن <span>↻</span></button>
+      </section>
+      <footer>یاد بگیر، جواب بده، قهرمان شو <span>✦</span></footer>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
