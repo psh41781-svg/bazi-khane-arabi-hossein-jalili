@@ -28,9 +28,40 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 @media(max-width:680px){.submission-form{padding:18px}}
 
 @media(max-width:680px){.wrap{padding-top:30px}.brand{margin-bottom:25px}.brand h1{letter-spacing:-1px}.main-card{min-height:320px;padding:32px 22px}.hero-layout{justify-content:center}.visual{display:none}.main-content{text-align:center}.eyebrow{justify-content:center}.main-card p{font-size:14px}.bottom{gap:10px}.small-card{padding:14px 10px;min-height:105px;gap:9px}.small-card .ico{width:39px;height:39px;flex-basis:39px;font-size:20px}.small-card strong{font-size:14px}.small-card span{font-size:11px}.grades{grid-template-columns:1fr;gap:11px}.grade{min-height:112px;flex-direction:row}.grade b{font-size:37px}}
+
+/* Selectable student themes */
+.theme-picker{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:15px auto 0}
+.theme-picker span{color:#c0c6df;font-size:12px;font-weight:700}
+.theme-choice{border:1px solid #667096;border-radius:20px;padding:7px 12px;background:#171b3c;color:#f7f7ff;font:600 12px Vazirmatn,sans-serif;cursor:pointer;transition:.2s}
+.theme-choice:hover,.theme-choice[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 2px #32d6a022}
+body[data-theme="violet"]{--navy:#1a102c;--navy2:#2b1745;--purple:#a56bf0;--purple2:#d0a8ff;--green:#68dfc5;--mint:#b8f4e7;--muted:#c7b9d9}
+body[data-theme="violet"]{background:radial-gradient(ellipse at 12% 9%,#653b8588,transparent 34%),radial-gradient(ellipse at 92% 70%,#31536b66,transparent 32%),linear-gradient(145deg,#130d24,#251638 58%,#17102b)}
+body[data-theme="violet"] .main-card,body[data-theme="violet"] .submission-form{background:linear-gradient(112deg,#2c1b4cf5,#44245cf2 54%,#183e4af5);border-color:#b18cff77}
+body[data-theme="violet"] .small-card,body[data-theme="violet"] .grade{background:linear-gradient(120deg,#2d1d49,#183e4a)}
+body[data-theme="violet"] .small-card:hover,body[data-theme="violet"] .grade:hover{border-color:#68dfc5}
+body[data-theme="emerald"]{--navy:#09251f;--navy2:#123b32;--purple:#4b9d83;--purple2:#a0e8c9;--green:#9be36c;--mint:#d0f4a8;--muted:#bdd5c7}
+body[data-theme="emerald"]{background:radial-gradient(ellipse at 12% 9%,#286c4e88,transparent 34%),radial-gradient(ellipse at 92% 70%,#1b645d66,transparent 32%),linear-gradient(145deg,#071b18,#10372d 58%,#09251f)}
+body[data-theme="emerald"] .main-card,body[data-theme="emerald"] .submission-form{background:linear-gradient(112deg,#153b32f5,#245747f2 54%,#124c4af5);border-color:#83d9a477}
+body[data-theme="emerald"] .small-card,body[data-theme="emerald"] .grade{background:linear-gradient(120deg,#173b32,#17483e)}
+body[data-theme="emerald"] .small-card:hover,body[data-theme="emerald"] .grade:hover{border-color:#9be36c}
+@media(max-width:680px){.theme-picker{gap:6px}.theme-choice{padding:6px 10px;font-size:11px}}
+
+
+body[data-theme="cherry"]{--navy:#350817;--navy2:#68112c;--purple:#a9153d;--purple2:#ff789b;--green:#ed426d;--mint:#ffc0d0;--muted:#edb3c1}
+body[data-theme="cherry"]{background:radial-gradient(ellipse at 12% 9%,#c51f5088,transparent 36%),radial-gradient(ellipse at 92% 70%,#8d173f77,transparent 34%),linear-gradient(145deg,#210610,#571027 58%,#30091d)}
+body[data-theme="cherry"] .main-card,body[data-theme="cherry"] .submission-form{background:linear-gradient(112deg,#68132e,#94183f 54%,#64143c);border-color:#ff789b99}
+body[data-theme="cherry"] .small-card,body[data-theme="cherry"] .grade{background:linear-gradient(120deg,#581027,#65183c)}
+body[data-theme="cherry"] .small-card:hover,body[data-theme="cherry"] .grade:hover{border-color:#ff789b}
+body[data-theme="pink"]{--navy:#4a1235;--navy2:#76184f;--purple:#e83e9b;--purple2:#ff8acb;--green:#ff5cab;--mint:#ffd1eb;--muted:#f2b6d8}
+body[data-theme="pink"]{background:radial-gradient(ellipse at 12% 9%,#ff4fa888,transparent 36%),radial-gradient(ellipse at 92% 70%,#e83e9b77,transparent 34%),linear-gradient(145deg,#260d20,#641b49 58%,#35132d)}
+body[data-theme="pink"] .main-card,body[data-theme="pink"] .submission-form{background:linear-gradient(112deg,#8f245f,#c52c83 54%,#71306f);border-color:#ff8acb99}
+body[data-theme="pink"] .small-card,body[data-theme="pink"] .grade{background:linear-gradient(120deg,#76204f,#87366f)}
+body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{border-color:#ff8acb}
+
 </style></head>
 <body><main class="wrap">
-<header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p></header>
+<header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
+<div class="theme-picker" role="group" aria-label="انتخاب تم ظاهری"><span>رنگ‌بندی:</span><button class="theme-choice" type="button" data-theme-choice="default" aria-pressed="true">اصلی</button><button class="theme-choice" type="button" data-theme-choice="violet" aria-pressed="false">بنفش</button><button class="theme-choice" type="button" data-theme-choice="emerald" aria-pressed="false">زمردی</button><button class="theme-choice" type="button" data-theme-choice="cherry" aria-pressed="false">آلبالویی</button><button class="theme-choice" type="button" data-theme-choice="pink" aria-pressed="false">صورتی</button></div></header>
 <section id="home" class="view active">
   <div class="main-card"><div class="hero-layout"><div class="main-content"><div class="eyebrow">یادگیری، این بار با بازی</div><h2>بازی‌های آموزشی</h2><p>چالش‌های جذاب عربی؛ مهارتت رو محک بزن و مرحله‌به‌مرحله قوی‌تر شو.</p><button class="enter" onclick="show('grades')">ورود به بازی‌ها <span class="arrow">←</span></button></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="core"><span>ع</span></div><i class="spark"></i><i class="spark s2"></i></div></div></div>
   <div class="bottom">
@@ -116,6 +147,17 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
  if(!opened){window.location.href=shareUrl}
  error.hidden=true;
 });
+
+function applyTheme(theme){
+ const allowed=['default','violet','emerald','cherry','pink'];
+ const selected=allowed.includes(theme)?theme:'default';
+ if(selected==='default')document.body.removeAttribute('data-theme');else document.body.setAttribute('data-theme',selected);
+ document.querySelectorAll('[data-theme-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===selected)));
+ try{localStorage.setItem('baziKhaneTheme',selected)}catch(e){}
+}
+document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
+try{applyTheme(localStorage.getItem('baziKhaneTheme')||'default')}catch(e){applyTheme('default')}
+
 loadTeacherDestination();
 loadGames();
 </script><!-- student page: teacher controls are on teacher.html -->
