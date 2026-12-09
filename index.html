@@ -49,7 +49,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     <label>نام بازی<input name="gameName" required maxlength="120" placeholder="نام بازی ساخته‌شده"></label>
     <label>لینک اجرای بازی<input name="gameUrl" type="url" required inputmode="url" placeholder="https://example.com/game" dir="ltr"></label>
     <button class="enter submit-game" type="submit">ارسال مشخصات در ایتا ←</button>
-    <p class="form-note">پس از بازشدن ایتا، کانال فعلی معلم را پیدا و انتخاب کن: https://eitaa.com/JaliliTakalifarabi سپس پیام آماده‌شده را ارسال کن. بازی پس از بررسی و تأیید معلم منتشر می‌شود.</p>
+    <p class="form-note">پیام آماده در ایتا باز می‌شود. مقصد فعلی معلم: <a id="teacherDestinationLink" href="https://eitaa.com/JaliliTakalifarabi" target="_blank" rel="noopener" style="color:#9af3d5">ارتباط با معلم در ایتا</a>. بازی پس از بررسی و تأیید معلم منتشر می‌شود.</p>
     <p id="submissionError" class="form-error" role="alert" hidden></p>
   </form>
 </section>
@@ -62,6 +62,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 <footer class="wrap" style="text-align:center;padding-top:0;color:#7783aa;font-size:11px"></footer>
 <script>
 let approvedGames=[];
+let teacherDestination="https://eitaa.com/JaliliTakalifarabi";
 const gradeNames={"7":"هفتم","8":"هشتم","9":"نهم"};
 function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
 function openGrade(g){document.getElementById('gradeTitle').textContent='بازی‌های عربی '+g;renderGrade(g);show('gradeGames')}
@@ -86,7 +87,7 @@ function renderChampions(){
  if(!names.length){box.className='empty';box.innerHTML='<strong>هنوز سازنده‌ای ثبت نشده است</strong>پس از ثبت بازی‌های تأییدشده، نام سازندگان اینجا نمایش داده می‌شود.';return}
  box.className='empty';box.style.textAlign='right';names.forEach(n=>{const chip=document.createElement('span');chip.className='creator-chip';chip.textContent='🏆 '+n;box.append(chip)});
 }
-async function loadGames(){
+async function loadTeacherDestination(){\n try{const r=await fetch("./settings.json?updated="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("settings");const s=await r.json();const u=new URL(String(s.destinationUrl||""));if(u.protocol!=="https:"||u.hostname!=="eitaa.com")throw new Error("destination");teacherDestination=u.href;}catch(e){teacherDestination="https://eitaa.com/JaliliTakalifarabi";}\n const a=document.getElementById("teacherDestinationLink");if(a){a.href=teacherDestination;a.textContent="ارتباط با معلم در ایتا";}\n}\nasync function loadGames(){
  try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));renderChampions();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
 }
 document.getElementById('gameSubmissionForm').addEventListener('submit',function(event){
@@ -98,7 +99,7 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
  if(!gameUrl){error.hidden=false;error.textContent='لطفاً لینک معتبر بازی را وارد کن.';return}
  const message=[
   'درخواست بررسی بازی جدید در بازی‌خانه عربی',
-  'مقصد موردنظر معلم: https://eitaa.com/JaliliTakalifarabi',
+  'مقصد ارسال بازی: '+teacherDestination,
   'نام و نام خانوادگی: '+String(data.get('studentName')||'').trim(),
   'پایه تحصیلی: '+String(data.get('grade')||''),
   'کلاس: '+String(data.get('className')||'').trim(),
@@ -111,6 +112,6 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
  if(!opened){window.location.href=shareUrl}
  error.hidden=true;
 });
-loadGames();
+loadTeacherDestination();\nloadGames();
 </script><!-- student page: teacher controls are on teacher.html -->
 </body></html>
