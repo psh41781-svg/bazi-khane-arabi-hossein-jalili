@@ -34,11 +34,6 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 .theme-picker span{color:#c0c6df;font-size:12px;font-weight:700}
 .theme-choice{border:1px solid #667096;border-radius:20px;padding:7px 12px;background:#171b3c;color:#f7f7ff;font:600 12px Vazirmatn,sans-serif;cursor:pointer;transition:.2s}
 .theme-choice:hover,.theme-choice[aria-pressed="true"]{border-color:var(--green);box-shadow:0 0 0 2px #32d6a022}
-body[data-theme="ocean"]{--navy:#071d2b;--navy2:#103449;--purple:#2788a0;--purple2:#83d9e8;--green:#55e0c0;--mint:#a9f5e5;--muted:#b3cbd7}
-body[data-theme="ocean"]{background:radial-gradient(ellipse at 12% 9%,#145b7288,transparent 34%),radial-gradient(ellipse at 92% 70%,#07534466,transparent 32%),linear-gradient(145deg,#061522,#0b293b 58%,#071d2b)}
-body[data-theme="ocean"] .main-card,body[data-theme="ocean"] .submission-form{background:linear-gradient(112deg,#10334bf5,#15556af2 54%,#0d4948f5);border-color:#53bfd077}
-body[data-theme="ocean"] .small-card,body[data-theme="ocean"] .grade{background:linear-gradient(120deg,#103449,#10504f)}
-body[data-theme="ocean"] .small-card:hover,body[data-theme="ocean"] .grade:hover{border-color:#55e0c0}
 body[data-theme="violet"]{--navy:#1a102c;--navy2:#2b1745;--purple:#a56bf0;--purple2:#d0a8ff;--green:#68dfc5;--mint:#b8f4e7;--muted:#c7b9d9}
 body[data-theme="violet"]{background:radial-gradient(ellipse at 12% 9%,#653b8588,transparent 34%),radial-gradient(ellipse at 92% 70%,#31536b66,transparent 32%),linear-gradient(145deg,#130d24,#251638 58%,#17102b)}
 body[data-theme="violet"] .main-card,body[data-theme="violet"] .submission-form{background:linear-gradient(112deg,#2c1b4cf5,#44245cf2 54%,#183e4af5);border-color:#b18cff77}
@@ -49,11 +44,6 @@ body[data-theme="emerald"]{background:radial-gradient(ellipse at 12% 9%,#286c4e8
 body[data-theme="emerald"] .main-card,body[data-theme="emerald"] .submission-form{background:linear-gradient(112deg,#153b32f5,#245747f2 54%,#124c4af5);border-color:#83d9a477}
 body[data-theme="emerald"] .small-card,body[data-theme="emerald"] .grade{background:linear-gradient(120deg,#173b32,#17483e)}
 body[data-theme="emerald"] .small-card:hover,body[data-theme="emerald"] .grade:hover{border-color:#9be36c}
-body[data-theme="amber"]{--navy:#2b1d12;--navy2:#49301a;--purple:#b77a42;--purple2:#f0c58c;--green:#f0c36d;--mint:#ffe0a6;--muted:#e0cdb2}
-body[data-theme="amber"]{background:radial-gradient(ellipse at 12% 9%,#81502e88,transparent 34%),radial-gradient(ellipse at 92% 70%,#65501e66,transparent 32%),linear-gradient(145deg,#1d140e,#3b2818 58%,#24190f)}
-body[data-theme="amber"] .main-card,body[data-theme="amber"] .submission-form{background:linear-gradient(112deg,#49301df5,#65401ff2 54%,#3e4530f5);border-color:#e0b87577}
-body[data-theme="amber"] .small-card,body[data-theme="amber"] .grade{background:linear-gradient(120deg,#49301d,#3d4530)}
-body[data-theme="amber"] .small-card:hover,body[data-theme="amber"] .grade:hover{border-color:#f0c36d}
 @media(max-width:680px){.theme-picker{gap:6px}.theme-choice{padding:6px 10px;font-size:11px}}
 
 
@@ -71,7 +61,7 @@ body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{b
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
-<div class="theme-picker" role="group" aria-label="انتخاب تم ظاهری"><span>رنگ‌بندی:</span><button class="theme-choice" type="button" data-theme-choice="default" aria-pressed="true">اصلی</button><button class="theme-choice" type="button" data-theme-choice="ocean" aria-pressed="false">اقیانوسی</button><button class="theme-choice" type="button" data-theme-choice="violet" aria-pressed="false">بنفش</button><button class="theme-choice" type="button" data-theme-choice="emerald" aria-pressed="false">زمردی</button><button class="theme-choice" type="button" data-theme-choice="amber" aria-pressed="false">کهربایی</button><button class="theme-choice" type="button" data-theme-choice="cherry" aria-pressed="false">آلبالویی</button><button class="theme-choice" type="button" data-theme-choice="pink" aria-pressed="false">صورتی</button></div></header>
+<div class="theme-picker" role="group" aria-label="انتخاب تم ظاهری"><span>رنگ‌بندی:</span><button class="theme-choice" type="button" data-theme-choice="default" aria-pressed="true">اصلی</button><button class="theme-choice" type="button" data-theme-choice="violet" aria-pressed="false">بنفش</button><button class="theme-choice" type="button" data-theme-choice="emerald" aria-pressed="false">زمردی</button><button class="theme-choice" type="button" data-theme-choice="cherry" aria-pressed="false">آلبالویی</button><button class="theme-choice" type="button" data-theme-choice="pink" aria-pressed="false">صورتی</button></div></header>
 <section id="home" class="view active">
   <div class="main-card"><div class="hero-layout"><div class="main-content"><div class="eyebrow">یادگیری، این بار با بازی</div><h2>بازی‌های آموزشی</h2><p>چالش‌های جذاب عربی؛ مهارتت رو محک بزن و مرحله‌به‌مرحله قوی‌تر شو.</p><button class="enter" onclick="show('grades')">ورود به بازی‌ها <span class="arrow">←</span></button></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="core"><span>ع</span></div><i class="spark"></i><i class="spark s2"></i></div></div></div>
   <div class="bottom">
@@ -159,7 +149,7 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
 });
 
 function applyTheme(theme){
- const allowed=['default','ocean','violet','emerald','amber','cherry','pink'];
+ const allowed=['default','violet','emerald','cherry','pink'];
  const selected=allowed.includes(theme)?theme:'default';
  if(selected==='default')document.body.removeAttribute('data-theme');else document.body.setAttribute('data-theme',selected);
  document.querySelectorAll('[data-theme-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===selected)));
