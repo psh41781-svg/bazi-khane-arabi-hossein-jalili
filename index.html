@@ -58,6 +58,20 @@ body[data-theme="pink"] .main-card,body[data-theme="pink"] .submission-form{back
 body[data-theme="pink"] .small-card,body[data-theme="pink"] .grade{background:linear-gradient(120deg,#76204f,#87366f)}
 body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{border-color:#ff8acb}
 
+
+/* Compact block layout for approved games */
+.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:13px;align-items:stretch}
+.game-card{min-width:0;min-height:190px;padding:17px;border:1px solid #65619a;border-radius:18px;background:linear-gradient(145deg,#1d2050,#132f3b);display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:right;box-shadow:0 10px 24px #02061744;transition:transform .2s,border-color .2s,box-shadow .2s}
+.game-card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 28px #02061766}
+.game-title{display:block;width:100%;font-size:16px;line-height:1.8;color:var(--white);overflow-wrap:anywhere}
+.game-creator{margin:0;color:var(--muted);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.game-grade{display:inline-flex;padding:3px 10px;border:1px solid #32d6a055;border-radius:20px;color:var(--mint);font-size:11px;font-weight:700}
+.game-launch{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:8px 14px;border-radius:10px;background:linear-gradient(100deg,var(--green),#9af3d5);color:#071b25;text-decoration:none;font:800 12px Vazirmatn,sans-serif}
+body[data-theme="violet"] .game-card{background:linear-gradient(145deg,#2d1d49,#183e4a);border-color:#9271b5}
+body[data-theme="emerald"] .game-card{background:linear-gradient(145deg,#173b32,#17483e);border-color:#568d78}
+body[data-theme="cherry"] .game-card{background:linear-gradient(145deg,#581027,#65183c);border-color:#a94363}
+body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87366f);border-color:#d85b9d}
+@media(max-width:520px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game-card{min-height:178px;padding:12px;border-radius:15px}.game-title{font-size:14px}.game-creator{font-size:11px}.game-launch{width:100%;padding:8px 6px;font-size:11px}}
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
@@ -99,18 +113,18 @@ function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remo
 function openGrade(g){document.getElementById('gradeTitle').textContent='بازی‌های عربی '+g;renderGrade(g);show('gradeGames')}
 function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function makeGameCard(game){
- const card=document.createElement('article');card.className='empty';card.style.textAlign='right';card.style.padding='22px';card.style.background='linear-gradient(145deg,#1d2050,#132f3b)';
- const title=document.createElement('strong');title.textContent=game.name||'بازی آموزشی';title.style.fontSize='19px';
- const creator=document.createElement('p');creator.textContent='سازنده: '+(game.creator||'ثبت نشده');creator.style.color='var(--muted)';
- const grade=document.createElement('p');grade.textContent='پایه: '+(gradeNames[String(game.grade)]||game.grade||'');grade.style.color='var(--mint)';
- const link=document.createElement('a');link.className='enter';link.style.display='inline-block';link.style.textDecoration='none';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
- card.append(title,creator,grade,link);return card;
+ const card=document.createElement('article');card.className='game-card';
+ const title=document.createElement('strong');title.className='game-title';title.textContent=game.name||'بازی آموزشی';
+ const creator=document.createElement('p');creator.className='game-creator';creator.textContent='سازنده: '+(game.creator||'ثبت نشده');
+ const grade=document.createElement('span');grade.className='game-grade';grade.textContent='پایه '+(gradeNames[String(game.grade)]||game.grade||'');
+ const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
+ card.append(grade,title,creator,link);return card;
 }
 function renderGrade(g){
  const box=document.getElementById('gradeGameList');box.replaceChildren();
  const items=approvedGames.filter(x=>String(x.grade)===({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g));
  if(!items.length){box.className='empty';box.innerHTML='<strong>هنوز بازی‌ای ثبت نشده است</strong>بازی‌های تأییدشدهٔ این پایه پس از ثبت معلم نمایش داده می‌شوند.';return}
- box.className='';items.forEach(x=>box.append(makeGameCard(x)));
+ box.className='game-grid';items.forEach(x=>box.append(makeGameCard(x)));
 }
 function renderChampions(){
  const box=document.getElementById('championList');box.replaceChildren();
