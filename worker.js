@@ -40,7 +40,7 @@ function cookie(value, maxAge) {
 async function github(path, method="GET", body=null) {
   const url = "https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path;
   const headers = {
-    "Authorization": "Bearer "+(globalThis.__TOKEN__ || ""),
+    "Authorization": "Bearer "+(env.GITHUB_TOKEN || ""),
     "Accept": "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
     "User-Agent": "BaziKhaneArabi-TeacherPanel"
@@ -51,10 +51,10 @@ async function github(path, method="GET", body=null) {
   if (!response.ok) throw new Error("GitHub API "+response.status+": "+(data.message || "خطا"));
   return data;
 }
-async function readFile(path, fallback) {
+async function readFile(path, fallback, env) {
   const url = "https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path+"?ref="+BRANCH;
   const response = await fetch(url, {headers:{
-    "Authorization":"Bearer "+globalThis.__TOKEN__,
+    "Authorization":"Bearer "+(env.GITHUB_TOKEN || ""),
     "Accept":"application/vnd.github+json",
     "X-GitHub-Api-Version":"2022-11-28",
     "User-Agent":"BaziKhaneArabi-TeacherPanel"
@@ -64,14 +64,16 @@ async function readFile(path, fallback) {
   if (!response.ok) throw new Error("خواندن فایل از مخزن ناموفق بود: "+response.status);
   const bytes = Uint8Array.from(atob(data.content.replace(/\n/g,"")), c=>c.charCodeAt(0));
   const decoded = new TextDecoder().decode(bytes);
-  return {value:JSON.parse(decoded), sha:data.sha};
+  const value = JSON.parse(decoded);
+  if (path === "games.json" && Array.isArray(value.games)) value.games = value.games.map((game,index)=>({...game,id:game.id || "legacy-"+index}));
+  return {value, sha:data.sha};
 }
-async function writeFile(path, value, sha, message) {
+async function writeFile(path, value, sha, message, env) {
   const body = {message, content:b64utf8(JSON.stringify(value,null,2)+"\n"), branch:BRANCH};
   if (sha) body.sha = sha;
   const url = "https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path;
   const response = await fetch(url,{method:"PUT",headers:{
-    "Authorization":"Bearer "+globalThis.__TOKEN__,
+    "Authorization":"Bearer "+(env.GITHUB_TOKEN || ""),
     "Accept":"application/vnd.github+json",
     "X-GitHub-Api-Version":"2022-11-28",
     "User-Agent":"BaziKhaneArabi-TeacherPanel",
@@ -84,7 +86,6 @@ async function writeFile(path, value, sha, message) {
 async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
-  globalThis.__TOKEN__ = env.GITHUB_TOKEN;
   if (path === "/api/login" && request.method === "POST") {
     const body = await request.json().catch(()=>({}));
     if (!env.ADMIN_PASSWORD || !env.SESSION_SECRET) return json({error:"تنظیمات امنیتی پنل کامل نیست."},503);
@@ -110,7 +111,7 @@ async function handle(request, env) {
 
   try {
     if (path === "/api/games" && request.method === "GET") {
-      const file = await readFile("games.json",{games:[]});
+      const file = await readFile("games.json",{games:[]},env);
       return json(file.value);
     }
     if (path === "/api/games" && request.method === "POST") {
@@ -131,7 +132,7 @@ async function handle(request, env) {
         record.id = crypto.randomUUID();
         games.push(record);
       }
-      await writeFile("games.json",{games},file.sha,"Manage games from teacher panel");
+      await writeFile("games.json",{games},file.sha,"Manage games from teacher panel",env);
       return json({ok:true,games});
     }
     if (path === "/api/games" && request.method === "DELETE") {
@@ -140,11 +141,11 @@ async function handle(request, env) {
       const file = await readFile("games.json",{games:[]});
       const games = (file.value.games||[]).filter(g=>g.id!==id);
       if (games.length === (file.value.games||[]).length) return json({error:"بازی پیدا نشد."},404);
-      await writeFile("games.json",{games},file.sha,"Delete game from teacher panel");
+      await writeFile("games.json",{games},file.sha,"Delete game from teacher panel",env);
       return json({ok:true,games});
     }
     if (path === "/api/settings" && request.method === "GET") {
-      const file = await readFile("settings.json",{destinationUrl:"https://eitaa.com/JaliliTakalifarabi",destinationLabel:"ارتباط با معلم در ایتا"});
+      const file = await readFile("settings.json",{destinationUrl:"https://eitaa.com/JaliliTakalifarabi",destinationLabel:"ارتباط با معلم در ایتا"},env);
       return json(file.value);
     }
     if (path === "/api/settings" && request.method === "POST") {
@@ -152,9 +153,9 @@ async function handle(request, env) {
       let parsed;
       try { parsed = new URL(String(body.destinationUrl||"")); } catch { return json({error:"لینک مقصد معتبر نیست."},400); }
       if (parsed.protocol!=="https:" || parsed.hostname!=="eitaa.com") return json({error:"فعلاً فقط لینک معتبر ایتا پذیرفته می‌شود."},400);
-      const file = await readFile("settings.json",{});
+      const file = await readFile("settings.json",{},env);
       const value = {destinationUrl:parsed.href,destinationLabel:"ارتباط با معلم در ایتا"};
-      await writeFile("settings.json",value,file.sha,"Update Eitaa destination from teacher panel");
+      await writeFile("settings.json",value,file.sha,"Update Eitaa destination from teacher panel",env);
       return json({ok:true,settings:value});
     }
     return json({error:"مسیر پیدا نشد."},404);
