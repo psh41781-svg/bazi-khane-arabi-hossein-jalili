@@ -26,8 +26,8 @@ jobs:
               const marker = '### ' + heading;
               const start = body.indexOf(marker);
               if (start < 0) return '';
-              const rest = body.slice(start + marker.length).replace(/^\\s+/, '');
-              const end = rest.search(/\\n### /);
+              const rest = body.slice(start + marker.length).trimStart();
+              const end = rest.indexOf('\\n### ');
               return (end < 0 ? rest : rest.slice(0, end)).trim();
             };
             const name = field('نام بازی');
