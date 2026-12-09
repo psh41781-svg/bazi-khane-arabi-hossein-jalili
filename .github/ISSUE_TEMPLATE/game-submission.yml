@@ -1,20 +1,12 @@
-name: ثبت بازی آموزشی
-description: فرم ساده برای ثبت بازی تأییدشده در بازی‌خانه عربی
-title: "[بازی جدید] "
+name: ارسال بازی دانش‌آموز
+description: دانش‌آموز مشخصات و لینک بازی ساخته‌شده را برای بررسی معلم می‌فرستد.
+title: "[ارسال بازی] "
 body:
   - type: input
-    id: game_name
+    id: student_name
     attributes:
-      label: نام بازی
-      description: نامی که دانش‌آموزان در بازی‌خانه می‌بینند.
-      placeholder: مثلاً مسابقه واژگان
-    validations:
-      required: true
-  - type: input
-    id: creator
-    attributes:
-      label: نام دانش‌آموز سازنده
-      placeholder: نام و نام خانوادگی
+      label: نام و نام خانوادگی
+      placeholder: نام و نام خانوادگی دانش‌آموز
     validations:
       required: true
   - type: dropdown
@@ -28,6 +20,27 @@ body:
     validations:
       required: true
   - type: input
+    id: class_name
+    attributes:
+      label: کلاس
+      placeholder: مثلاً ۹/۱
+    validations:
+      required: true
+  - type: input
+    id: school
+    attributes:
+      label: نام مدرسه
+      placeholder: نام مدرسه
+    validations:
+      required: true
+  - type: input
+    id: game_name
+    attributes:
+      label: نام بازی
+      placeholder: نام بازی ساخته‌شده
+    validations:
+      required: true
+  - type: input
     id: game_url
     attributes:
       label: لینک اجرای بازی
@@ -38,4 +51,4 @@ body:
   - type: markdown
     attributes:
       value: |
-        **راهنمای معلم:** پس از بررسی و تأیید بازی، در گفت‌وگوی همین درخواست فقط دستور `/approve` را به‌عنوان نظر ثبت کنید. انتشار بازی در سایت به‌صورت خودکار انجام می‌شود. این دستور فقط از طرف مالک مخزن پذیرفته می‌شود.
+        **توجه:** بازی پس از ارسال فوراً منتشر نمی‌شود. ابتدا معلم آن را بررسی می‌کند و فقط در صورت تأیید در بازی‌خانه نمایش داده خواهد شد.
