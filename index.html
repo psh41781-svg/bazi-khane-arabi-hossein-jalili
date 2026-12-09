@@ -49,7 +49,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
     <label>نام بازی<input name="gameName" required maxlength="120" placeholder="نام بازی ساخته‌شده"></label>
     <label>لینک اجرای بازی<input name="gameUrl" type="url" required inputmode="url" placeholder="https://example.com/game" dir="ltr"></label>
     <button class="enter submit-game" type="submit">ارسال مشخصات در ایتا ←</button>
-    <p class="form-note">پس از بازشدن ایتا، گفت‌وگوی معلم را انتخاب و پیام آماده‌شده را ارسال کن. بازی پس از بررسی و تأیید معلم منتشر می‌شود.</p>
+    <p class="form-note">پس از بازشدن ایتا، کانال فعلی معلم را پیدا و انتخاب کن: https://eitaa.com/JaliliTakalifarabi سپس پیام آماده‌شده را ارسال کن. بازی پس از بررسی و تأیید معلم منتشر می‌شود.</p>
     <p id="submissionError" class="form-error" role="alert" hidden></p>
   </form>
 </section>
@@ -98,6 +98,7 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
  if(!gameUrl){error.hidden=false;error.textContent='لطفاً لینک معتبر بازی را وارد کن.';return}
  const message=[
   'درخواست بررسی بازی جدید در بازی‌خانه عربی',
+  'مقصد موردنظر معلم: https://eitaa.com/JaliliTakalifarabi',
   'نام و نام خانوادگی: '+String(data.get('studentName')||'').trim(),
   'پایه تحصیلی: '+String(data.get('grade')||''),
   'کلاس: '+String(data.get('className')||'').trim(),
