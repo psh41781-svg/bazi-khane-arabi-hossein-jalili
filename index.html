@@ -26,10 +26,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;ba
 .form-note{margin:0;color:#bfc8e3;font-size:12px;line-height:2}
 .form-error{margin:0;color:#ffb5bd;font-size:13px}
 @media(max-width:680px){.submission-form{padding:18px}}
-
 @media(max-width:680px){.wrap{padding-top:30px}.brand{margin-bottom:25px}.brand h1{letter-spacing:-1px}.main-card{min-height:320px;padding:32px 22px}.hero-layout{justify-content:center}.visual{display:none}.main-content{text-align:center}.eyebrow{justify-content:center}.main-card p{font-size:14px}.bottom{gap:10px}.small-card{padding:14px 10px;min-height:105px;gap:9px}.small-card .ico{width:39px;height:39px;flex-basis:39px;font-size:20px}.small-card strong{font-size:14px}.small-card span{font-size:11px}.grades{grid-template-columns:1fr;gap:11px}.grade{min-height:112px;flex-direction:row}.grade b{font-size:37px}}
-
-/* Selectable student themes */
 .theme-picker{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:15px auto 0}
 .theme-picker span{color:#c0c6df;font-size:12px;font-weight:700}
 .theme-choice{border:1px solid #667096;border-radius:20px;padding:7px 12px;background:#171b3c;color:#f7f7ff;font:600 12px Vazirmatn,sans-serif;cursor:pointer;transition:.2s}
@@ -45,8 +42,6 @@ body[data-theme="emerald"] .main-card,body[data-theme="emerald"] .submission-for
 body[data-theme="emerald"] .small-card,body[data-theme="emerald"] .grade{background:linear-gradient(120deg,#173b32,#17483e)}
 body[data-theme="emerald"] .small-card:hover,body[data-theme="emerald"] .grade:hover{border-color:#9be36c}
 @media(max-width:680px){.theme-picker{gap:6px}.theme-choice{padding:6px 10px;font-size:11px}}
-
-
 body[data-theme="cherry"]{--navy:#350817;--navy2:#68112c;--purple:#a9153d;--purple2:#ff789b;--green:#ed426d;--mint:#ffc0d0;--muted:#edb3c1}
 body[data-theme="cherry"]{background:radial-gradient(ellipse at 12% 9%,#c51f5088,transparent 36%),radial-gradient(ellipse at 92% 70%,#8d173f77,transparent 34%),linear-gradient(145deg,#210610,#571027 58%,#30091d)}
 body[data-theme="cherry"] .main-card,body[data-theme="cherry"] .submission-form{background:linear-gradient(112deg,#68132e,#94183f 54%,#64143c);border-color:#ff789b99}
@@ -57,7 +52,23 @@ body[data-theme="pink"]{background:radial-gradient(ellipse at 12% 9%,#ff4fa888,t
 body[data-theme="pink"] .main-card,body[data-theme="pink"] .submission-form{background:linear-gradient(112deg,#8f245f,#c52c83 54%,#71306f);border-color:#ff8acb99}
 body[data-theme="pink"] .small-card,body[data-theme="pink"] .grade{background:linear-gradient(120deg,#76204f,#87366f)}
 body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{border-color:#ff8acb}
-
+/* Compact block layout for approved games */
+.game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px;align-items:stretch}
+.game-card{min-width:0;min-height:160px;padding:12px 14px;border:1px solid #65619a;border-radius:15px;background:linear-gradient(145deg,#1d2050,#132f3b);display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;box-shadow:0 8px 18px #02061733;transition:transform .2s,border-color .2s,box-shadow .2s}
+.game-card:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 12px 22px #02061755}
+.game-title{display:block;width:100%;font-size:15px;font-weight:600;line-height:1.55;color:var(--white);overflow-wrap:anywhere}
+.game-creator{margin:0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere;font-weight:400}
+.game-creator{font-weight:800;color:var(--white)}
+.game-creator strong{font-weight:800;color:var(--white)}
+.game-details{margin:0;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+.game-details span{display:block}
+.game-grade{display:inline-flex;padding:2px 8px;border:1px solid #32d6a055;border-radius:20px;color:var(--mint);font-size:10px;font-weight:500}
+.game-launch{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:6px 12px;border-radius:9px;background:linear-gradient(100deg,var(--green),#9af3d5);color:#071b25;text-decoration:none;font:700 11px Vazirmatn,sans-serif}
+body[data-theme="violet"] .game-card{background:linear-gradient(145deg,#2d1d49,#183e4a);border-color:#9271b5}
+body[data-theme="emerald"] .game-card{background:linear-gradient(145deg,#173b32,#17483e);border-color:#568d78}
+body[data-theme="cherry"] .game-card{background:linear-gradient(145deg,#581027,#65183c);border-color:#a94363}
+body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87366f);border-color:#d85b9d}
+@media(max-width:520px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.game-card{min-height:150px;padding:10px;border-radius:13px;gap:5px}.game-title{font-size:13px}.game-creator{font-size:11px}.game-details{font-size:10px}.game-launch{width:100%;padding:6px 4px;font-size:10px}}
 </style></head>
 <body><main class="wrap">
 <header class="brand"><h1>بازی‌خانه عربی</h1><span class="credit">طراح و سازنده: حسین جلیلی</span><p>بازی کن، یاد بگیر، قهرمان شو!</p>
@@ -99,18 +110,23 @@ function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remo
 function openGrade(g){document.getElementById('gradeTitle').textContent='بازی‌های عربی '+g;renderGrade(g);show('gradeGames')}
 function safeUrl(value){try{const u=new URL(value);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function makeGameCard(game){
- const card=document.createElement('article');card.className='empty';card.style.textAlign='right';card.style.padding='22px';card.style.background='linear-gradient(145deg,#1d2050,#132f3b)';
- const title=document.createElement('strong');title.textContent=game.name||'بازی آموزشی';title.style.fontSize='19px';
- const creator=document.createElement('p');creator.textContent='سازنده: '+(game.creator||'ثبت نشده');creator.style.color='var(--muted)';
- const grade=document.createElement('p');grade.textContent='پایه: '+(gradeNames[String(game.grade)]||game.grade||'');grade.style.color='var(--mint)';
- const link=document.createElement('a');link.className='enter';link.style.display='inline-block';link.style.textDecoration='none';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
- card.append(title,creator,grade,link);return card;
+ const card=document.createElement('article');card.className='game-card';
+ const title=document.createElement('strong');title.className='game-title';title.textContent=game.name||'بازی آموزشی';
+ const creator=document.createElement('p');creator.className='game-creator';creator.append(document.createTextNode('سازنده: '));const creatorName=document.createElement('strong');creatorName.textContent=game.creator||'ثبت نشده';creator.append(creatorName);
+ const grade=document.createElement('span');grade.className='game-grade';grade.textContent='پایه '+(gradeNames[String(game.grade)]||game.grade||'');
+ const details=document.createElement('p');details.className='game-details';
+ const className=String(game.class||game.className||'').trim();
+ const school=String(game.school||'').trim();
+ if(className){const row=document.createElement('span');row.textContent='کلاس: '+className;details.append(row)}
+ if(school){const row=document.createElement('span');row.textContent='مدرسه: '+school;details.append(row)}
+ const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
+ card.append(grade,title,creator);if(details.childNodes.length)card.append(details);card.append(link);return card;
 }
 function renderGrade(g){
  const box=document.getElementById('gradeGameList');box.replaceChildren();
  const items=approvedGames.filter(x=>String(x.grade)===({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g));
  if(!items.length){box.className='empty';box.innerHTML='<strong>هنوز بازی‌ای ثبت نشده است</strong>بازی‌های تأییدشدهٔ این پایه پس از ثبت معلم نمایش داده می‌شوند.';return}
- box.className='';items.forEach(x=>box.append(makeGameCard(x)));
+ box.className='game-grid';items.forEach(x=>box.append(makeGameCard(x)));
 }
 function renderChampions(){
  const box=document.getElementById('championList');box.replaceChildren();
@@ -147,7 +163,6 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
  if(!opened){window.location.href=shareUrl}
  error.hidden=true;
 });
-
 function applyTheme(theme){
  const allowed=['default','violet','emerald','cherry','pink'];
  const selected=allowed.includes(theme)?theme:'default';
@@ -157,7 +172,6 @@ function applyTheme(theme){
 }
 document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>applyTheme(button.dataset.themeChoice)));
 try{applyTheme(localStorage.getItem('baziKhaneTheme')||'default')}catch(e){applyTheme('default')}
-
 loadTeacherDestination();
 loadGames();
 </script><!-- student page: teacher controls are on teacher.html -->
