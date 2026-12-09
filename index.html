@@ -65,4 +65,5 @@ async function loadGames(){
  try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));renderChampions();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
 }
 loadGames();
-</script></body></html>
+</script><!-- student page: teacher controls are on teacher.html -->
+</body></html>
