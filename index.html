@@ -87,7 +87,11 @@ function renderChampions(){
  if(!names.length){box.className='empty';box.innerHTML='<strong>هنوز سازنده‌ای ثبت نشده است</strong>پس از ثبت بازی‌های تأییدشده، نام سازندگان اینجا نمایش داده می‌شود.';return}
  box.className='empty';box.style.textAlign='right';names.forEach(n=>{const chip=document.createElement('span');chip.className='creator-chip';chip.textContent='🏆 '+n;box.append(chip)});
 }
-async function loadTeacherDestination(){\n try{const r=await fetch("./settings.json?updated="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("settings");const s=await r.json();const u=new URL(String(s.destinationUrl||""));if(u.protocol!=="https:"||u.hostname!=="eitaa.com")throw new Error("destination");teacherDestination=u.href;}catch(e){teacherDestination="https://eitaa.com/JaliliTakalifarabi";}\n const a=document.getElementById("teacherDestinationLink");if(a){a.href=teacherDestination;a.textContent="ارتباط با معلم در ایتا";}\n}\nasync function loadGames(){
+async function loadTeacherDestination(){
+ try{const r=await fetch("./settings.json?updated="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("settings");const s=await r.json();const u=new URL(String(s.destinationUrl||""));if(u.protocol!=="https:"||u.hostname!=="eitaa.com")throw new Error("destination");teacherDestination=u.href;}catch(e){teacherDestination="https://eitaa.com/JaliliTakalifarabi";}
+ const a=document.getElementById("teacherDestinationLink");if(a){a.href=teacherDestination;a.textContent="ارتباط با معلم در ایتا";}
+}
+async function loadGames(){
  try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));renderChampions();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
 }
 document.getElementById('gameSubmissionForm').addEventListener('submit',function(event){
@@ -112,6 +116,7 @@ document.getElementById('gameSubmissionForm').addEventListener('submit',function
  if(!opened){window.location.href=shareUrl}
  error.hidden=true;
 });
-loadTeacherDestination();\nloadGames();
+loadTeacherDestination();
+loadGames();
 </script><!-- student page: teacher controls are on teacher.html -->
 </body></html>
