@@ -65,6 +65,8 @@ body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{b
 .game-card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 14px 28px #02061766}
 .game-title{display:block;width:100%;font-size:16px;line-height:1.8;color:var(--white);overflow-wrap:anywhere}
 .game-creator{margin:0;color:var(--muted);font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.game-details{margin:0;color:var(--muted);font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.game-details span{display:block}
 .game-grade{display:inline-flex;padding:3px 10px;border:1px solid #32d6a055;border-radius:20px;color:var(--mint);font-size:11px;font-weight:700}
 .game-launch{display:inline-flex;align-items:center;justify-content:center;margin-top:auto;padding:8px 14px;border-radius:10px;background:linear-gradient(100deg,var(--green),#9af3d5);color:#071b25;text-decoration:none;font:800 12px Vazirmatn,sans-serif}
 body[data-theme="violet"] .game-card{background:linear-gradient(145deg,#2d1d49,#183e4a);border-color:#9271b5}
@@ -117,8 +119,13 @@ function makeGameCard(game){
  const title=document.createElement('strong');title.className='game-title';title.textContent=game.name||'بازی آموزشی';
  const creator=document.createElement('p');creator.className='game-creator';creator.textContent='سازنده: '+(game.creator||'ثبت نشده');
  const grade=document.createElement('span');grade.className='game-grade';grade.textContent='پایه '+(gradeNames[String(game.grade)]||game.grade||'');
+ const details=document.createElement('p');details.className='game-details';
+ const className=String(game.class||game.className||'').trim();
+ const school=String(game.school||'').trim();
+ if(className){const row=document.createElement('span');row.textContent='کلاس: '+className;details.append(row)}
+ if(school){const row=document.createElement('span');row.textContent='مدرسه: '+school;details.append(row)}
  const link=document.createElement('a');link.className='game-launch';link.textContent='اجرای بازی ←';link.href=safeUrl(game.url)||'#';link.target='_blank';link.rel='noopener noreferrer';
- card.append(grade,title,creator,link);return card;
+ card.append(grade,title,creator);if(details.childNodes.length)card.append(details);card.append(link);return card;
 }
 function renderGrade(g){
  const box=document.getElementById('gradeGameList');box.replaceChildren();
