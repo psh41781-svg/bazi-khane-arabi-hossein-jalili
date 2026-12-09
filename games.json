@@ -1,3 +1,10 @@
 {
-  "games": []
+  "games": [
+    {
+      "name": "ماجراجویی در دنیای زبان عربی",
+      "creator": "امیر علی زارع ۹/۱ آیت الله مشکینی",
+      "grade": "9",
+      "url": "https://amirexiled1300-star.github.io/arabi-game-new/"
+    }
+  ]
 }
