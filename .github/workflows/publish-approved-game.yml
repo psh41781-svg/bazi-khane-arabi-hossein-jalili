@@ -23,13 +23,8 @@ jobs:
           script: |
             const issue = context.payload.issue;
             const sender = context.payload.sender;
-            const permission = await github.rest.repos.getCollaboratorPermissionLevel({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              username: sender.login
-            });
-            if (!['admin', 'write', 'maintain'].includes(permission.data.permission)) {
-              core.setFailed('Only a repository owner or collaborator can approve a game.');
+            if (sender.login !== context.repo.owner) {
+              core.setFailed('Only the repository owner can approve and publish a game.');
               return;
             }
 
