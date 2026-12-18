@@ -56,6 +56,7 @@ body[data-theme="pink"] .small-card:hover,body[data-theme="pink"] .grade:hover{b
 .game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px;align-items:stretch}
 .game-card{min-width:0;min-height:160px;padding:12px 14px;border:1px solid #65619a;border-radius:15px;background:linear-gradient(145deg,#1d2050,#132f3b);display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:right;box-shadow:0 8px 18px #02061733;transition:transform .2s,border-color .2s,box-shadow .2s}
 .game-card:hover{transform:translateY(-2px);border-color:var(--green);box-shadow:0 12px 22px #02061755}
+.special-home-card{border-color:#d6ad45;background:linear-gradient(115deg,#493718,#272044)}.special-home-card .ico{background:#d6ad4533;color:#ffd76a}.special-home-card strong{color:#ffe09a}.special-game-card{position:relative;border-color:#d6ad45;background:linear-gradient(145deg,#493718,#282044 70%,#3b2b13);box-shadow:0 8px 22px #d6ad4522}.special-game-card:hover{border-color:#ffe08a;box-shadow:0 12px 28px #d6ad4544}.special-badge{display:inline-flex;align-items:center;gap:5px;width:max-content;padding:3px 9px;border:1px solid #e6bd55;border-radius:20px;background:linear-gradient(100deg,#8b641b,#d9aa36);color:#241707;font-size:10px;font-weight:900}.special-game-card .game-grade{border-color:#d6ad45;color:#ffe09a}.special-game-card .game-launch{background:linear-gradient(100deg,#d9a72f,#ffe08a);color:#30200a}
 .game-title{display:block;width:100%;font-size:15px;font-weight:600;line-height:1.55;color:var(--white);overflow-wrap:anywhere}
 .game-creator{margin:0;color:var(--muted);font-size:12px;line-height:1.55;overflow-wrap:anywhere;font-weight:400}
 .game-creator{font-weight:800;color:var(--white)}
@@ -76,6 +77,7 @@ body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87
 <section id="home" class="view active">
   <div class="main-card"><div class="hero-layout"><div class="main-content"><div class="eyebrow">یادگیری، این بار با بازی</div><h2>بازی‌های آموزشی</h2><p>چالش‌های جذاب عربی؛ مهارتت رو محک بزن و مرحله‌به‌مرحله قوی‌تر شو.</p><button class="enter" onclick="show('grades')">ورود به بازی‌ها <span class="arrow">←</span></button></div><div class="visual" aria-hidden="true"><div class="orbit"></div><div class="orbit two"></div><div class="core"><span>ع</span></div><i class="spark"></i><i class="spark s2"></i></div></div></div>
   <div class="bottom">
+    <button class="small-card special-home-card" type="button" onclick="openSpecialGames()"><div class="ico">★</div><div><strong>بازی‌های ویژه</strong><span>بازی‌های منتخب با نشان طلایی</span></div></button>
     <button class="small-card" type="button" onclick="show('submission')"><div class="ico">↗</div><div><strong>ارسال بازی</strong><span>مشخصات و لینک بازی‌ات را برای معلم بفرست</span></div></button>
     <button class="small-card" onclick="show('champions')"><div class="ico">✦</div><div><strong>قهرمانان بازی</strong><span>سازندگان بازی‌های برتر</span></div></button>
   </div>
@@ -99,6 +101,7 @@ body[data-theme="pink"] .game-card{background:linear-gradient(145deg,#76204f,#87
 <button class="grade" onclick="openGrade('هفتم')"><b>۷</b>عربی هفتم</button><button class="grade" onclick="openGrade('هشتم')"><b>۸</b>عربی هشتم</button><button class="grade" onclick="openGrade('نهم')"><b>۹</b>عربی نهم</button>
 </div></section>
 <section id="gradeGames" class="view"><button class="back" onclick="show('grades')">→ بازگشت به انتخاب پایه</button><div class="page-head"><h2 id="gradeTitle">بازی‌های عربی</h2></div><div id="gradeGameList" class="empty"><strong>در حال دریافت بازی‌ها…</strong></div></section>
+<section id="specialGames" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>بازی‌های ویژه</h2><p>بازی‌های منتخب با نشان طلایی</p></div><div id="specialGameList" class="empty"><strong>در حال دریافت بازی‌های ویژه…</strong></div></section>
 <section id="champions" class="view"><button class="back" onclick="show('home')">→ بازگشت به صفحهٔ اول</button><div class="page-head"><h2>قهرمانان بازی</h2><p>دانش‌آموزانی که با خلاقیت خود بازی آموزشی ساخته‌اند</p></div><div id="championList" class="empty"><strong>در حال دریافت سازندگان…</strong></div></section>
 </main>
 <footer class="wrap" style="text-align:center;padding-top:0;color:#7783aa;font-size:11px"></footer>
@@ -124,9 +127,16 @@ function makeGameCard(game){
 }
 function renderGrade(g){
  const box=document.getElementById('gradeGameList');box.replaceChildren();
- const items=approvedGames.filter(x=>String(x.grade)===({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g));
+ const items=approvedGames.filter(x=>!x.special&&String(x.grade)===({'هفتم':'7','هشتم':'8','نهم':'9'}[g]||g));
  if(!items.length){box.className='empty';box.innerHTML='<strong>هنوز بازی‌ای ثبت نشده است</strong>بازی‌های تأییدشدهٔ این پایه پس از ثبت معلم نمایش داده می‌شوند.';return}
  box.className='game-grid';items.forEach(x=>box.append(makeGameCard(x)));
+}
+function openSpecialGames(){renderSpecialGames();show('specialGames')}
+function renderSpecialGames(){
+ const box=document.getElementById('specialGameList');box.replaceChildren();
+ const items=approvedGames.filter(x=>x.special===true);
+ if(!items.length){box.className='empty';box.innerHTML='<strong>هنوز بازی ویژه‌ای ثبت نشده است</strong>';return}
+ box.className='game-grid';items.forEach(x=>{const card=makeGameCard(x);card.classList.add('special-game-card');const badge=document.createElement('span');badge.className='special-badge';badge.textContent='★ بازی ویژه';card.insertBefore(badge,card.firstChild);box.append(card)});
 }
 function renderChampions(){
  const box=document.getElementById('championList');box.replaceChildren();
@@ -139,7 +149,7 @@ async function loadTeacherDestination(){
  const a=document.getElementById("teacherDestinationLink");if(a){a.href=teacherDestination;a.textContent="ارتباط با معلم در ایتا";}
 }
 async function loadGames(){
- try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));renderChampions();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
+ try{const r=await fetch('./games.json?updated='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('load');const data=await r.json();approvedGames=Array.isArray(data.games)?data.games:(Array.isArray(data)?data:[]);approvedGames=approvedGames.filter(x=>x&&x.name&&safeUrl(x.url)&&['7','8','9'].includes(String(x.grade)));renderChampions();renderSpecialGames();const active=document.getElementById('gradeGames');if(active.classList.contains('active')){const t=document.getElementById('gradeTitle').textContent.replace('بازی‌های عربی ','');renderGrade(t)}}catch(e){document.getElementById('championList').textContent='دریافت فهرست بازی‌ها ممکن نشد. کمی بعد دوباره تلاش کنید.';document.getElementById('gradeGameList').textContent='دریافت بازی‌ها ممکن نشد.'}
 }
 document.getElementById('gameSubmissionForm').addEventListener('submit',function(event){
  event.preventDefault();
